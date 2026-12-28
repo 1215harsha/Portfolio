@@ -11,15 +11,17 @@
   --paper: #f7f6f2;
   --blue: #233ed4;
   --border: #d9d9dd;
+  --press-transition: filter 90ms ease-out;
   --heading: 'Manrope', 'DM Sans', Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+html { scrollbar-gutter: stable; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
 button { font: inherit; }
+:where(a, button):active { filter: brightness(.86); }
 p, h1, h2, h3, ul, dl, dd { margin: 0; }
 img { display: block; max-width: 100%; }
 section[id] { scroll-margin-top: 2rem; }
@@ -108,12 +110,12 @@ h1 em { color: var(--blue); font-style: normal; }
   color: #fff;
   font-size: 0.92rem;
   font-weight: 700;
-  transition: background 150ms ease;
+  transition: background 150ms ease, var(--press-transition);
 }
 .button:is(:hover, :focus-visible) { background: #192b9b; }
 .button span { transition: translate 150ms ease; }
-.button:is(:hover, :focus-visible) span { translate: 3px; }
-.hero-links .button:is(:hover, :focus-visible) span { translate: 0 3px; }
+.button:is(:hover, :focus-visible) span { translate: 2px; }
+.hero-links .button:is(:hover, :focus-visible) span { translate: 0 2px; }
 .text-link { display: inline-flex; align-items: baseline; gap: 7px; font-size: 0.92rem; font-weight: 700; }
 .hero-art { overflow: hidden; display: grid; background: #dfe5ff; aspect-ratio: 1.18; }
 .hero-art img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
@@ -140,7 +142,7 @@ h2 span { color: var(--blue); }
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, var(--press-transition);
 }
 .project-filters button:hover { border-color: var(--blue); color: var(--blue); }
 .project-filters button[aria-pressed='true'] { border-color: var(--blue); background: var(--blue); color: #fff; }
@@ -288,7 +290,6 @@ h2 span { color: var(--blue); }
   .site-footer { flex-wrap: wrap; padding-block: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .button, .button span, .project-filters button { transition: none; }
   .button:is(:hover, :focus-visible) span { translate: none; }
   .hero-links .button:is(:hover, :focus-visible) span { translate: none; }
@@ -360,19 +361,20 @@ html:has(.project-dialog[open]) { overflow: hidden; }
 .project-dialog-close:is(:hover, :focus-visible) { color: var(--blue); border-color: var(--blue); }
 
 @media (prefers-reduced-motion: no-preference) {
+  :where(a, button) { transition: var(--press-transition); }
   .has-entered { animation: section-enter 420ms cubic-bezier(.2, .7, .3, 1); }
   .project-detail span { transition: translate 150ms ease; }
-  .project-detail:is(:hover, :focus-visible) span { translate: 3px; }
-  .project-dialog[open] { animation: project-open 240ms cubic-bezier(.2, .7, .3, 1); }
-  .project-dialog[open]::backdrop { animation: backdrop-in 200ms ease-out; }
+  .project-detail:is(:hover, :focus-visible) span { translate: 2px; }
+  .project-dialog[open] { animation: project-open 140ms ease-out; }
+  .project-dialog[open]::backdrop { animation: backdrop-in 140ms ease-out; }
 }
 
 @keyframes section-enter {
   from { opacity: 0.62; transform: translateY(12px); }
 }
 @keyframes project-open {
-  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  from { opacity: 0.8; transform: translateY(2px); }
 }
 @keyframes backdrop-in {
-  from { opacity: 0; }
+  from { opacity: 0.8; }
 }
