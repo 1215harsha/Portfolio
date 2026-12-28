@@ -320,6 +320,7 @@ function App() {
             <p className="hero-summary">I build full-stack applications and machine learning tools, from school management systems to analytics you can share.</p>
             <div className="hero-links">
               <a className="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+              <a className="resume-button" href="./Harsha-Vardhan-Resume.pdf" download="Harsha-Vardhan-Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
               <a className="text-link" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
