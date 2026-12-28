@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { featured, milestones, profile, projects } from './content.js'
 import heroImage from './assets/acrylic-study.webp'
 
@@ -43,6 +44,71 @@ function ReportPreview() {
   )
 }
 
+const filters = [
+  { id: 'all', label: 'All projects' },
+  { id: 'data', label: 'Data & ML' },
+  { id: 'web', label: 'Web & mobile' },
+]
+
+function SelectedWork() {
+  const [activeFilter, setActiveFilter] = useState('all')
+  const matchesFilter = (project) => activeFilter === 'all' || project.group === activeFilter
+  const showFeatured = matchesFilter(featured)
+  const visibleProjects = projects.filter(matchesFilter)
+  const visibleCount = visibleProjects.length + Number(showFeatured)
+
+  return (
+    <section className="work shell" id="projects" aria-labelledby="work-title">
+      <div className="section-heading">
+        <h2 id="work-title">Selected work<span>.</span></h2>
+        <a className="text-link" href={profile.github + '?tab=repositories'}>All repositories <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div className="project-filters" role="group" aria-label="Filter projects">
+        {filters.map(({ id, label }) => (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={activeFilter === id}
+            aria-controls="project-results"
+            onClick={() => setActiveFilter(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="sr-only" role="status">{visibleCount} projects shown</p>
+
+      <div id="project-results">
+        {showFeatured && (
+          <article className="featured">
+            <ReportPreview />
+            <div className="featured-copy">
+              <p className="category">{featured.category}</p>
+              <h3>{featured.title}</h3>
+              <p>{featured.description}</p>
+              <Stack items={featured.stack} />
+              <ProjectLinks project={featured} />
+            </div>
+          </article>
+        )}
+
+        <div className="project-list">
+          {visibleProjects.map((project) => (
+            <article className="project" key={project.title}>
+              <p className="category">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p className="project-description">{project.description}</p>
+              <Stack items={project.stack} />
+              <ProjectLinks project={project} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function App() {
   return (
     <>
@@ -75,35 +141,7 @@ function App() {
           </div>
         </section>
 
-        <section className="work shell" id="projects" aria-labelledby="work-title">
-          <div className="section-heading">
-            <h2 id="work-title">Selected work<span>.</span></h2>
-            <a className="text-link" href={profile.github + '?tab=repositories'}>All repositories <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <article className="featured">
-            <ReportPreview />
-            <div className="featured-copy">
-              <p className="category">{featured.category}</p>
-              <h3>{featured.title}</h3>
-              <p>{featured.description}</p>
-              <Stack items={featured.stack} />
-              <ProjectLinks project={featured} />
-            </div>
-          </article>
-
-          <div className="project-list">
-            {projects.map((project) => (
-              <article className="project" key={project.title}>
-                <p className="category">{project.category}</p>
-                <h3>{project.title}</h3>
-                <p className="project-description">{project.description}</p>
-                <Stack items={project.stack} />
-                <ProjectLinks project={project} />
-              </article>
-            ))}
-          </div>
-        </section>
+        <SelectedWork />
 
         <section className="about" id="about" aria-labelledby="about-title">
           <div className="shell about-grid">

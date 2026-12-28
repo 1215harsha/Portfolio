@@ -18,7 +18,8 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+button { font: inherit; }
 p, h1, h2, h3, ul, dl, dd { margin: 0; }
 img { display: block; max-width: 100%; }
 section[id] { scroll-margin-top: 2rem; }
@@ -26,6 +27,15 @@ section[id] { scroll-margin-top: 2rem; }
 .shell { width: min(1160px, calc(100% - 96px)); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 2; top: 1rem; left: 1rem; padding: 0.75rem 1rem; background: white; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .site-header, .site-footer {
   display: flex;
@@ -100,7 +110,10 @@ h1 em { color: var(--blue); font-style: normal; }
   font-weight: 700;
   transition: background 150ms ease;
 }
-.button:hover { background: #192b9b; }
+.button:is(:hover, :focus-visible) { background: #192b9b; }
+.button span { transition: translate 150ms ease; }
+.button:is(:hover, :focus-visible) span { translate: 3px; }
+.hero-links .button:is(:hover, :focus-visible) span { translate: 0 3px; }
 .text-link { display: inline-flex; align-items: baseline; gap: 7px; font-size: 0.92rem; font-weight: 700; }
 .hero-art { overflow: hidden; display: grid; background: #dfe5ff; aspect-ratio: 1.18; }
 .hero-art img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
@@ -117,6 +130,21 @@ h1 em { color: var(--blue); font-style: normal; }
 }
 h2 { font-size: clamp(2.35rem, 5vw, 4.1rem); letter-spacing: -0.062em; line-height: 1.05; }
 h2 span { color: var(--blue); }
+.project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.project-filters button {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  padding: 8px 13px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.project-filters button:hover { border-color: var(--blue); color: var(--blue); }
+.project-filters button[aria-pressed='true'] { border-color: var(--blue); background: var(--blue); color: #fff; }
+
 .featured {
   display: grid;
   grid-template-columns: 1.13fr 1fr;
@@ -181,8 +209,9 @@ h2 span { color: var(--blue); }
 .stack li { border: 1px solid #dadef4; background: #eef0fb; color: #353e76; padding: 4px 8px; font-size: 0.74rem; font-weight: 700; }
 .project-links { display: flex; gap: 10px 20px; flex-wrap: wrap; margin-top: 19px; }
 .project-links a { color: var(--blue); font-size: 0.9rem; font-weight: 800; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
-.project-links a:hover { text-decoration-color: currentColor; }
-.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 28px; }
+.project-links a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.featured + .project-list { margin-top: 28px; }
 .project { border-top: 1px solid var(--border); padding: 23px 10px 26px 0; }
 .project h3 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.048em; line-height: 1.2; margin-block: 8px; }
 
@@ -225,5 +254,7 @@ h2 span { color: var(--blue); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button { transition: none; }
+  .button, .button span, .project-filters button { transition: none; }
+  .button:is(:hover, :focus-visible) span { translate: none; }
+  .hero-links .button:is(:hover, :focus-visible) span { translate: none; }
 }
