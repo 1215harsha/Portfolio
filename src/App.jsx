@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { credentials, education, experience, featured, profile, projects, research, skills } from './content.js'
 import heroImage from './assets/acrylic-study.webp'
 
@@ -53,6 +53,67 @@ function ReportPreview() {
   )
 }
 
+function ProjectDialog({ project, onClose }) {
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (project && !dialog.open) dialog.showModal()
+  }, [project])
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="project-dialog"
+      aria-labelledby="project-dialog-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close()
+      }}
+    >
+      {project && (
+        <div className="project-dialog-content">
+          <button
+            type="button"
+            className="project-dialog-close"
+            aria-label="Close project details"
+            autoFocus
+            onClick={() => dialogRef.current.close()}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+          <ProjectMeta project={project} />
+          <h2 id="project-dialog-title">{project.title}</h2>
+          <p className="dialog-summary">{project.description}</p>
+          <h3>Project highlights</h3>
+          <ul className="project-highlights">
+            {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
+          <Stack items={project.stack} />
+          <ProjectLinks project={project} />
+        </div>
+      )}
+    </dialog>
+  )
+}
+
+function ProjectActions({ project, onOpen }) {
+  return (
+    <div className="project-actions">
+      <button
+        type="button"
+        className="project-detail"
+        aria-label={'Project details for ' + project.title}
+        aria-haspopup="dialog"
+        onClick={(event) => onOpen(project, event.currentTarget)}
+      >
+        Project details <span aria-hidden="true">→</span>
+      </button>
+      <ProjectLinks project={project} />
+    </div>
+  )
+}
+
 const filters = [
   { id: 'all', label: 'All projects' },
   { id: 'data', label: 'Data & ML' },
@@ -61,6 +122,19 @@ const filters = [
 
 function SelectedWork() {
   const [activeFilter, setActiveFilter] = useState('all')
+  const [selectedProject, setSelectedProject] = useState(null)
+  const openerRef = useRef(null)
+
+  function openProject(project, opener) {
+    openerRef.current = opener
+    setSelectedProject(project)
+  }
+
+  function closeProject() {
+    setSelectedProject(null)
+    openerRef.current?.focus({ preventScroll: true })
+  }
+
   const matchesFilter = (project) => activeFilter === 'all' || project.group === activeFilter
   const showFeatured = matchesFilter(featured)
   const visibleProjects = projects.filter(matchesFilter)
@@ -68,7 +142,7 @@ function SelectedWork() {
 
   return (
     <section className="work shell" id="projects" aria-labelledby="work-title">
-      <div className="section-heading">
+      <div className="section-heading" data-reveal>
         <h2 id="work-title">Selected work<span>.</span></h2>
         <a className="text-link" href={profile.github + '?tab=repositories'}>All repositories <span aria-hidden="true">↗</span></a>
       </div>
@@ -97,7 +171,7 @@ function SelectedWork() {
               <h3>{featured.title}</h3>
               <p>{featured.description}</p>
               <Stack items={featured.stack} />
-              <ProjectLinks project={featured} />
+              <ProjectActions project={featured} onOpen={openProject} />
             </div>
           </article>
         )}
@@ -109,11 +183,12 @@ function SelectedWork() {
               <h3>{project.title}</h3>
               <p className="project-description">{project.description}</p>
               <Stack items={project.stack} />
-              <ProjectLinks project={project} />
+              <ProjectActions project={project} onOpen={openProject} />
             </article>
           ))}
         </div>
       </div>
+      <ProjectDialog project={selectedProject} onClose={closeProject} />
     </section>
   )
 }
@@ -121,11 +196,11 @@ function SelectedWork() {
 function Experience() {
   return (
     <section className="experience shell" id="experience" aria-labelledby="experience-title">
-      <div className="section-heading">
+      <div className="section-heading" data-reveal>
         <h2 id="experience-title">Experience<span>.</span></h2>
       </div>
       {experience.map(({ role, organization, dates, project, details, stack }) => (
-        <article className="experience-entry" key={role}>
+        <article className="experience-entry" data-reveal key={role}>
           <div>
             <p className="category">{dates}</p>
             <h3>{role}</h3>
@@ -148,7 +223,7 @@ function Background() {
   return (
     <section className="about" id="about" aria-labelledby="about-title">
       <div className="shell">
-        <div className="about-grid">
+        <div className="about-grid" data-reveal>
           <div>
             <h2 id="about-title">About me<span>.</span></h2>
             <p>I’m Harsha, a software developer based in Hyderabad, India, and a 2026 Information Technology graduate. I build web applications, reporting tools, and machine learning prototypes.</p>
@@ -163,7 +238,7 @@ function Background() {
             </div>
           </article>
         </div>
-        <div className="background-grid">
+        <div className="background-grid" data-reveal>
           <div>
             <h3>Education</h3>
             <dl className="milestones">
@@ -188,7 +263,7 @@ function Background() {
             </dl>
           </div>
         </div>
-        <div className="skills">
+        <div className="skills" data-reveal>
           <h3>Technical skills</h3>
           <dl className="skills-grid">
             {skills.map(([category, items]) => (
@@ -205,6 +280,22 @@ function Background() {
 }
 
 function App() {
+  const mainRef = useRef(null)
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('has-entered')
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.15 })
+
+    mainRef.current.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -221,9 +312,9 @@ function App() {
         </nav>
       </header>
 
-      <main id="main" tabIndex={-1}>
+      <main id="main" ref={mainRef} tabIndex={-1}>
         <section className="hero shell" aria-labelledby="hero-title">
-          <div className="hero-copy">
+          <div className="hero-copy" data-reveal>
             <p className="hero-name"><span aria-hidden="true" />{profile.name}</p>
             <h1 id="hero-title">Software with<br />data <em>at its core.</em></h1>
             <p className="hero-summary">I build full-stack applications and machine learning tools, from school management systems to analytics you can share.</p>
@@ -232,7 +323,7 @@ function App() {
               <a className="text-link" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div className="hero-art">
+          <div className="hero-art" data-reveal>
             <img src={heroImage} alt="" width="900" height="900" fetchPriority="high" />
           </div>
         </section>
@@ -242,7 +333,7 @@ function App() {
         <Experience />
         <Background />
 
-        <section className="contact shell" id="contact" aria-labelledby="contact-title">
+        <section className="contact shell" id="contact" aria-labelledby="contact-title" data-reveal>
           <div>
             <h2 id="contact-title">Let’s talk<span>.</span></h2>
             <p>I’m open to software roles, research collaborations, and graduate study opportunities.</p>

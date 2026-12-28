@@ -10,6 +10,11 @@ export const profile = {
 
 export const featured = {
   title: 'InsightPress',
+  highlights: [
+    "The demo can load a bundled retail dataset for trying the workflow without uploading a file.",
+    "The PDF contains the data profile, generated charts, and an executive summary. Forecasts can also be exported separately.",
+    "The project was presented at IEEE ICSADL 2026.",
+  ],
   group: 'data',
   category: 'Data analytics & forecasting',
   dates: 'Jan–Apr 2026',
@@ -22,6 +27,10 @@ export const featured = {
 export const projects = [
   {
     title: 'Knowledge Assistant',
+    highlights: [
+      "Answers cite up to three relevant notes from the system design library.",
+      "Follow-up questions can use the previous question for context. The app falls back to a library-only answer when model generation is unavailable.",
+    ],
     group: 'data',
     category: 'Search & retrieval',
     description: 'Ask system design questions and compare trade-offs. The app ranks relevant notes and cites them in its answers. It also supports optional model-generated responses.',
@@ -31,6 +40,10 @@ export const projects = [
   },
   {
     title: 'MeltMade',
+    highlights: [
+      "Customers can personalize gift boxes and check out as a guest or with an account.",
+      "The server calculates totals and reserves test stock. Account holders can review orders, and guests can look up a receipt.",
+    ],
     group: 'web',
     category: 'E-commerce demo',
     description: 'A chocolate storefront with product search, custom gift boxes, guest and account checkout, and inventory updates. Payments are simulated.',
@@ -40,6 +53,10 @@ export const projects = [
   },
   {
     title: 'Linkfold',
+    highlights: [
+      "Each short link can have a custom alias and expiry. Recent links stay in the current browser.",
+      "The redirect service distinguishes active links from unknown and expired links. QR codes are generated in the browser.",
+    ],
     group: 'web',
     category: 'Web utility',
     description: 'An Angular link shortener with custom aliases, expiration, and downloadable QR codes.',
@@ -49,6 +66,10 @@ export const projects = [
   },
   {
     title: 'Multi-Type Fraud Detection',
+    highlights: [
+      "The machine learning pipeline preprocesses and encodes transaction data before training.",
+      "The ensemble was evaluated on a held-out set using precision, recall, and F1. A Django API connects scoring to the application.",
+    ],
     group: 'data',
     category: 'Applied ML prototype',
     dates: 'Dec 2025–Feb 2026',
@@ -57,6 +78,10 @@ export const projects = [
   },
   {
     title: 'College Placement Portal',
+    highlights: [
+      "Students can apply for jobs and track each application from the portal.",
+      "The backend separates student and administrator permissions and exposes workflows through REST endpoints.",
+    ],
     group: 'web',
     category: 'Full-stack development',
     dates: 'Feb–May 2025',
@@ -65,6 +90,10 @@ export const projects = [
   },
   {
     title: 'Job Queue Dashboard',
+    highlights: [
+      "The React interface lets users submit jobs and monitor their status.",
+      "A NestJS backend stores job data in SQLite.",
+    ],
     group: 'web',
     category: 'Full-stack development',
     description: 'Submit and manage background jobs with a React dashboard backed by a NestJS API and SQLite.',
@@ -73,6 +102,10 @@ export const projects = [
   },
   {
     title: 'Team Task Manager',
+    highlights: [
+      "Admins can create projects, assign members and tasks, and set priorities and due dates.",
+      "Members update the status of assigned tasks. The dashboard summarizes completion and flags overdue work.",
+    ],
     group: 'web',
     category: 'Full-stack development',
     description: 'Manage projects, task assignments, priorities, and due dates with role-based access and a team dashboard that tracks completion and overdue work.',
@@ -81,6 +114,9 @@ export const projects = [
   },
   {
     title: 'C Programming Masterclass',
+    highlights: [
+      "The site brings C programming lessons into a responsive documentation interface built with React and Vite.",
+    ],
     group: 'web',
     category: 'Developer education',
     description: 'An interactive learning site for C programming with a responsive documentation interface.',
@@ -90,6 +126,10 @@ export const projects = [
   },
   {
     title: 'GreenEarth',
+    highlights: [
+      "Visitors can identify plants, donate, and receive confirmation emails.",
+      "Administrators can review volunteer and donation activity and export volunteer data to Excel.",
+    ],
     group: 'web',
     category: 'Environmental platform',
     description: 'An environmental awareness platform with plant identification, a volunteer and donation dashboard, payment integration, email confirmations, and Excel exports.',
@@ -97,6 +137,10 @@ export const projects = [
   },
   {
     title: 'Cashex',
+    highlights: [
+      "The site introduces a campus service for pre-ordering meals, stationery, and other items.",
+      "A contact form sends messages to Google Sheets through Google Apps Script.",
+    ],
     group: 'web',
     category: 'Campus ordering website',
     description: 'Built a responsive website for a campus pre-ordering service and integrated the contact form with Google Sheets.',
@@ -106,6 +150,10 @@ export const projects = [
   },
   {
     title: 'Eccentrico',
+    highlights: [
+      "Contributed responsive sections using Next.js and Tailwind CSS.",
+      "Used Google Apps Script to streamline data handling.",
+    ],
     group: 'web',
     category: 'Business website',
     description: 'Developed responsive sections for a business website and integrated Google Apps Script for data management.',
@@ -113,6 +161,10 @@ export const projects = [
   },
   {
     title: 'Companion App',
+    highlights: [
+      "The web app uses the Spotify Web Playback SDK to integrate music playback.",
+      "The interface is built with React and Vite.",
+    ],
     group: 'web',
     category: 'Web application',
     description: 'A web companion built with React and Vite, with Spotify playback integration.',
@@ -121,6 +173,10 @@ export const projects = [
   },
   {
     title: 'Solo Leveling Task App',
+    highlights: [
+      "The app uses recurring reminders and presents tasks as daily quests inspired by the series.",
+      "Built with React Native for mobile.",
+    ],
     group: 'web',
     category: 'Mobile development',
     dates: '2025',
