@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { featured, milestones, profile, projects } from './content.js'
+import { credentials, education, experience, featured, profile, projects, research, skills } from './content.js'
 import heroImage from './assets/acrylic-study.webp'
 
 function ProjectLinks({ project }) {
@@ -7,7 +7,7 @@ function ProjectLinks({ project }) {
 
   return (
     <div className="project-links">
-      {project.demo && <a href={project.demo} aria-label={'Live demo of ' + project.title}>Live demo <span aria-hidden="true">↗</span></a>}
+      {project.demo && <a href={project.demo} aria-label={(project.demoLabel ?? 'Live demo') + ' of ' + project.title}>{project.demoLabel ?? 'Live demo'} <span aria-hidden="true">↗</span></a>}
       {project.source && <a href={project.source} aria-label={'View source for ' + project.title}>View source <span aria-hidden="true">↗</span></a>}
     </div>
   )
@@ -18,6 +18,15 @@ function Stack({ items }) {
     <ul className="stack" aria-label="Technologies">
       {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
+  )
+}
+
+function ProjectMeta({ project }) {
+  return (
+    <div className="project-meta">
+      <p className="category">{project.category}</p>
+      {project.dates && <p className="project-date">{project.dates}</p>}
+    </div>
   )
 }
 
@@ -84,7 +93,7 @@ function SelectedWork() {
           <article className="featured">
             <ReportPreview />
             <div className="featured-copy">
-              <p className="category">{featured.category}</p>
+              <ProjectMeta project={featured} />
               <h3>{featured.title}</h3>
               <p>{featured.description}</p>
               <Stack items={featured.stack} />
@@ -96,13 +105,99 @@ function SelectedWork() {
         <div className="project-list">
           {visibleProjects.map((project) => (
             <article className="project" key={project.title}>
-              <p className="category">{project.category}</p>
+              <ProjectMeta project={project} />
               <h3>{project.title}</h3>
               <p className="project-description">{project.description}</p>
               <Stack items={project.stack} />
               <ProjectLinks project={project} />
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Experience() {
+  return (
+    <section className="experience shell" id="experience" aria-labelledby="experience-title">
+      <div className="section-heading">
+        <h2 id="experience-title">Experience<span>.</span></h2>
+      </div>
+      {experience.map(({ role, organization, dates, project, details, stack }) => (
+        <article className="experience-entry" key={role}>
+          <div>
+            <p className="category">{dates}</p>
+            <h3>{role}</h3>
+            {organization && <p className="organization">{organization}</p>}
+          </div>
+          <div>
+            {project && <h4>{project}</h4>}
+            <ul className="experience-details">
+              {details.map((detail) => <li key={detail}>{detail}</li>)}
+            </ul>
+            <Stack items={stack} />
+          </div>
+        </article>
+      ))}
+    </section>
+  )
+}
+
+function Background() {
+  return (
+    <section className="about" id="about" aria-labelledby="about-title">
+      <div className="shell">
+        <div className="about-grid">
+          <div>
+            <h2 id="about-title">About me<span>.</span></h2>
+            <p>I’m Harsha, a software developer based in Hyderabad, India, and a 2026 Information Technology graduate. I build web applications, reporting tools, and machine learning prototypes.</p>
+          </div>
+          <article className="research">
+            <p className="category">IEEE conference paper</p>
+            <h3>{research.title}</h3>
+            <p>{research.description}</p>
+            <div className="project-links">
+              <a href={research.paper}>Read on IEEE Xplore <span aria-hidden="true">↗</span></a>
+              <a href={research.certificate}>Presentation certificate <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div className="background-grid">
+          <div>
+            <h3>Education</h3>
+            <dl className="milestones">
+              {education.map(({ qualification, institution, dates, result }) => (
+                <div key={qualification}>
+                  <dt>{qualification}</dt>
+                  <dd>{institution}</dd>
+                  <dd>{dates} · {result}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3>Courses & recognition</h3>
+            <dl className="milestones">
+              {credentials.map(([title, description]) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <div className="skills">
+          <h3>Technical skills</h3>
+          <dl className="skills-grid">
+            {skills.map(([category, items]) => (
+              <div key={category}>
+                <dt>{category}</dt>
+                <dd>{items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
@@ -120,6 +215,7 @@ function App() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#projects">Work</a>
+          <a href="#experience">Experience</a>
           <a href="#about">About</a>
           <a className="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
         </nav>
@@ -130,7 +226,7 @@ function App() {
           <div className="hero-copy">
             <p className="hero-name"><span aria-hidden="true" />{profile.name}</p>
             <h1 id="hero-title">Software with<br />data <em>at its core.</em></h1>
-            <p className="hero-summary">I build full-stack applications and machine learning tools, from campus recruitment portals to analytics you can share.</p>
+            <p className="hero-summary">I build full-stack applications and machine learning tools, from school management systems to analytics you can share.</p>
             <div className="hero-links">
               <a className="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
               <a className="text-link" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
@@ -143,25 +239,8 @@ function App() {
 
         <SelectedWork />
 
-        <section className="about" id="about" aria-labelledby="about-title">
-          <div className="shell about-grid">
-            <div>
-              <h2 id="about-title">About me<span>.</span></h2>
-              <p>I’m Harsha, a software developer based in Hyderabad, India. I studied Information Technology at MLR Institute of Technology. My work spans Python, JavaScript, and applied machine learning.</p>
-            </div>
-            <div>
-              <h3>Research & experience</h3>
-              <dl className="milestones">
-                {milestones.map(([title, description]) => (
-                  <div key={title}>
-                    <dt>{title}</dt>
-                    <dd>{description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </section>
+        <Experience />
+        <Background />
 
         <section className="contact shell" id="contact" aria-labelledby="contact-title">
           <div>
